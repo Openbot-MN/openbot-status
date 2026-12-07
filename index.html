@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="refresh" content="60">
+<title>Үйлчилгээний төлөв | OpenBot</title>
+<style>
+@font-face {
+  font-family: "Onest";
+  src: url("/_openbot-static/Onest-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  padding: 40px 24px;
+  background: #f6f7f9;
+  color: #0c0c0d;
+  font-family: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+main { width: 100%; max-width: 680px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; font-weight: 700; font-size: 18px; }
+.mark { width: 28px; height: 28px; border-radius: 8px; background: #2f62e6; position: relative; }
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+h2 { margin: 0 0 12px; font-size: 18px; line-height: 1.35; font-weight: 700; }
+h3 { margin: 4px 0 8px; font-size: 16px; line-height: 1.4; font-weight: 600; }
+p { margin: 0 0 10px; color: #3d3e45; }
+.card, .notice, .overall {
+  margin: 0 0 16px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgb(16 16 24 / 0.04);
+}
+.overall { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-weight: 600; color: #0c0c0d; }
+.overall::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #1a7f4b; }
+.overall-maintenance::before { background: #2f62e6; }
+.overall-degraded::before { background: #b26b00; }
+.overall-outage::before { background: #c4321f; }
+.notice { border-color: #c9d6fb; background: #f3f6ff; }
+.notice-incident { border-color: #f3c7c0; background: #fff6f4; }
+.badge {
+  display: inline-flex;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e8eeff;
+  color: #1d3fb8;
+  font-size: 13px;
+  font-weight: 600;
+}
+.notice-incident .badge { background: #fde8e4; color: #a12a18; }
+.when { color: #67686f; font-size: 14px; }
+ul { margin: 0; padding: 0; list-style: none; }
+.components li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-top: 1px solid #eef0f3;
+}
+.components li:first-child { border-top: 0; padding-top: 0; }
+.components li:last-child { padding-bottom: 0; }
+.state { padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.state-operational { background: #e7f6ee; color: #136138; }
+.state-maintenance { background: #e8eeff; color: #1d3fb8; }
+.state-degraded { background: #fff1d6; color: #7a4a00; }
+.state-outage { background: #fde8e4; color: #a12a18; }
+.history li { padding: 14px 0; border-top: 1px solid #eef0f3; }
+.history li:first-child { border-top: 0; padding-top: 0; }
+.history li:last-child { padding-bottom: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 2px 8px; border-radius: 6px; background: #f1f2f5; color: #3d3e45; font-size: 12px; font-weight: 600; }
+.empty { margin: 0; color: #67686f; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 24px 0 0; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: #2f62e6;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: #2552c9; }
+.button:focus-visible { outline: 2px solid #2f62e6; outline-offset: 2px; }
+.note { margin: 0; font-size: 14px; color: #67686f; }
+@media (max-width: 480px) {
+  body { padding: 24px 16px; }
+  .card, .notice, .overall { padding: 16px 18px; }
+  h1 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="mark" aria-hidden="true"></span>OpenBot</div>
+  <h1>Үйлчилгээний төлөв</h1>
+  <p class="overall overall-operational">Бүх үйлчилгээ хэвийн ажиллаж байна</p>
+  <section class="card">
+    <h2>Үйлчилгээ</h2>
+    <ul class="components">
+      <li><span>Messenger ба Instagram-ийн мессеж хүлээн авалт</span><span class="state state-operational">Хэвийн</span></li>
+      <li><span>AI хариу</span><span class="state state-operational">Хэвийн</span></li>
+      <li><span>Удирдлагын самбар</span><span class="state state-operational">Хэвийн</span></li>
+      <li><span>Төлбөр ба захиалга</span><span class="state state-operational">Хэвийн</span></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Сүүлийн 90 хоногийн осол ба засвар</h2>
+    <p class="empty">Сүүлийн 90 хоногт осол, засвар бүртгэгдээгүй.</p>
+  </section>
+  <div class="foot">
+    <a class="button" href="">Дахин ачаалах</a>
+    <p class="note">Бүх цаг Улаанбаатарын цагаар. Сүүлд шинэчилсэн: 2026-12-03 12:00. Хуудас минут тутам өөрөө шинэчлэгдэнэ. Асуулт байвал support@openbot.mn хаягаар бичнэ үү.</p>
+  </div>
+</main>
+</body>
+</html>
